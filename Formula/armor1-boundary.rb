@@ -2,8 +2,8 @@
 class Armor1Boundary < Formula
   desc "Run coding agents in a sandbox governed by your organization's policy"
   homepage "https://armor1.ai"
-  url "https://github.com/Armor1AI/homebrew-boundary/releases/download/v0.1.52/armor1-boundary-0.1.52.tar.gz"
-  sha256 "12bd1565a474a14a22988a0dada244bc3d71252dbed88c1b2cc830675b70c87c"
+  url "https://github.com/Armor1AI/homebrew-boundary/releases/download/v0.1.53/armor1-boundary-0.1.53.tar.gz"
+  sha256 "5fca6d3367dd100b48fa979f75dda7389828e2cc993f457daa8918f4d3652828"
   # Proprietary: SPDX has no identifier for it, and this is Homebrew's value for that (ARM-1477).
   license :cannot_represent
 
@@ -25,8 +25,9 @@ class Armor1Boundary < Formula
 
   def caveats
     <<~EOS
-      Boundary also needs Docker Desktop or OrbStack, installed and started once, and the
-      Xcode Command Line Tools (xcode-select --install).
+      Boundary needs Xcode Command Line Tools (xcode-select --install). For the default backend,
+      install and start Docker Desktop or OrbStack. For MicroVM on Apple Silicon, run
+      brew install crane e2fsprogs, then use armor1-boundary run --backend vm.
 
       Then sign in:
         armor1-boundary login
