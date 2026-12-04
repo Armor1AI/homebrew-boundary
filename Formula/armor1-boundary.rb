@@ -2,14 +2,17 @@
 class Armor1Boundary < Formula
   desc "Run coding agents in a sandbox governed by your organization's policy"
   homepage "https://armor1.ai"
-  url "https://github.com/Armor1AI/homebrew-boundary/releases/download/v0.1.57/armor1-boundary-0.1.57.tar.gz"
-  sha256 "5706e47a7f9f329c3b8d8b89ee5e44b43ef3871affe3946dcc6bc3be6c477e31"
+  url "https://github.com/Armor1AI/homebrew-boundary/releases/download/v0.1.58/armor1-boundary-0.1.58.tar.gz"
+  sha256 "f43393162698a8b5cc731c34e7db6358bbf57c3b9a5db42f1ee20ab2452ef0a2"
   # Proprietary: SPDX has no identifier for it, and this is Homebrew's value for that (ARM-1477).
   license :cannot_represent
 
   depends_on arch: :arm64
   depends_on :macos
   depends_on "openssl@3"
+  # ARM-1693: sessions run in a MicroVM by default, which needs these on the Mac.
+  depends_on "crane"
+  depends_on "e2fsprogs"
 
   def install
     # The same payload the .pkg installs. The marker tells setup it runs from Homebrew (ARM-1473).
@@ -25,9 +28,11 @@ class Armor1Boundary < Formula
 
   def caveats
     <<~EOS
-      Boundary needs Xcode Command Line Tools (xcode-select --install). For the default backend,
-      install and start Docker Desktop or OrbStack. For MicroVM on Apple Silicon, run
-      brew install crane e2fsprogs, then use armor1-boundary run --backend vm.
+      Boundary needs Xcode Command Line Tools (xcode-select --install). Sessions run in a
+      MicroVM by default. Claude Code access templates, template tools and pinned runtimes
+      also need Docker Desktop or OrbStack running, which builds their images. To run
+      sessions in Docker instead, use armor1-boundary run --backend docker, or set
+      "backend": "docker" in ~/.armor1/boundary/settings.json.
 
       Then sign in:
         armor1-boundary login
