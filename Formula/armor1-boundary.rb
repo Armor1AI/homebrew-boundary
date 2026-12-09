@@ -2,8 +2,8 @@
 class Armor1Boundary < Formula
   desc "Run coding agents in a sandbox governed by your organization's policy"
   homepage "https://armor1.ai"
-  url "https://github.com/Armor1AI/homebrew-boundary/releases/download/v0.1.61/armor1-boundary-0.1.61.tar.gz"
-  sha256 "76d9104d871c5f8d67355980a82f9d482b29f844b79f8dc39efb421459160ee9"
+  url "https://github.com/Armor1AI/homebrew-boundary/releases/download/v0.1.62/armor1-boundary-0.1.62.tar.gz"
+  sha256 "7a32f3d3f3b8100367d7a3ba90095fb2cbf2809283cf7e49a985a75c3a09bc98"
   # Proprietary: SPDX has no identifier for it, and this is Homebrew's value for that (ARM-1477).
   license :cannot_represent
 
