@@ -2,8 +2,8 @@
 class Armor1Boundary < Formula
   desc "Run coding agents in a sandbox governed by your organization's policy"
   homepage "https://armor1.ai"
-  url "https://github.com/Armor1AI/homebrew-boundary/releases/download/v0.1.74/armor1-boundary-0.1.74.tar.gz"
-  sha256 "a13c114ff2f9c4ca6ab02c7deee60cacec4f581dbf61aa170f259c1c41c79739"
+  url "https://github.com/Armor1AI/homebrew-boundary/releases/download/v0.1.75/armor1-boundary-0.1.75.tar.gz"
+  sha256 "a8b864b517a3077701b3f5bd01221265706eb9b4979bf549ac781e2f24e1417e"
   # Proprietary: SPDX has no identifier for it, and this is Homebrew's value for that (ARM-1477).
   license :cannot_represent
 
@@ -13,6 +13,7 @@ class Armor1Boundary < Formula
   # ARM-1693: sessions run in a MicroVM by default, which needs these on the Mac.
   depends_on "crane"
   depends_on "e2fsprogs"
+  depends_on "sequoia-sqv"
 
   def install
     # The same payload the .pkg installs. The marker tells setup it runs from Homebrew (ARM-1473).
@@ -29,8 +30,9 @@ class Armor1Boundary < Formula
   def caveats
     <<~EOS
       Boundary needs Xcode Command Line Tools (xcode-select --install). Sessions run in a
-      MicroVM by default. Claude Code access templates, template tools and pinned runtimes
-      also need Docker Desktop or OrbStack running, which builds their images. To run
+      MicroVM by default. Standard Debian 12 sessions support Claude subscriptions,
+      additional tools and pinned Node and Python without Docker. API-key Claude and
+      custom OS or preset builds still need Docker Desktop or OrbStack. To run
       sessions in Docker instead, use armor1-boundary run --backend docker, or set
       "backend": "docker" in ~/.armor1/boundary/settings.json.
 
